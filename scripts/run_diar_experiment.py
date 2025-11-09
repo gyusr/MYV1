@@ -112,7 +112,7 @@ def write_single_line_manifest(path: Path, audio_fp: Path, rttm_fp: Path | None,
         "duration": None,
         "label": "infer",
         "text": "-",
-        "num_speakers": int(num_speakers) if num_speakers is not None else None,
+        "num_speakers": int(num_speakers) if num_speakers is not None else 1,
         "rttm_filepath": str(rttm_fp).replace('\\', '/') if rttm_fp else None,
         "uem_filepath": None,
         "ctm_filepath": None,
@@ -201,6 +201,9 @@ def main():
     tmp_manifest = project_root / f'manifests/tmp_{experiment}.jsonl'
     write_single_line_manifest(tmp_manifest, tmp_audio, rttm_path, ns)
 
+    log_dir = project_root / 'logs'
+    log_dir.mkdir(exist_ok=True)
+
     run(
         [
             'python',
@@ -215,6 +218,7 @@ def main():
             'vad_output_frames',
         ],
         cwd=project_root,
+        log_path=log_dir / f'w2v2_run_{experiment}.log'
     )
     run(
         [
@@ -230,6 +234,7 @@ def main():
             args.device,
         ],
         cwd=project_root,
+        
     )
     run(
         [
@@ -253,8 +258,7 @@ def main():
         cwd=project_root,
     )
 
-    log_dir = project_root / 'logs'
-    log_dir.mkdir(exist_ok=True)
+
     log_path = log_dir / f'neMo_run_{experiment}.log'
     nemo_cmd = [
         'python',
@@ -265,7 +269,7 @@ def main():
         'diarizer.vad.external_vad_manifest=vad_outs_abs.json',
         'diarizer.speaker_embeddings.parameters.save_embeddings=False',
         f'diarizer.speaker_embeddings.model_path={args.spk_embedder}',
-        'diarizer.clustering.parameters.oracle_num_speakers=True',
+        f'diarizer.clustering.parameters.oracle_num_speakers={bool(rttm_path)}',
         'num_workers=0',
         'hydra.job.chdir=false',
     ]

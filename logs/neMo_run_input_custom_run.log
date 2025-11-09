@@ -1,0 +1,153 @@
+Seed set to 42
+[NeMo I 2025-11-10 02:20:33 offline_diar_infer:41] Hydra config: name: ClusterDiarizer
+    num_workers: 0
+    sample_rate: 16000
+    batch_size: 64
+    device: null
+    verbose: true
+    diarizer:
+      manifest_filepath: /home/gyusr/GPV1/Deep-learning-preproceng-pipelinssie-speaker-diarization-system/manifests/tmp_input_custom_run.jsonl
+      out_dir: diarization_output
+      oracle_vad: false
+      collar: 0.25
+      ignore_overlap: true
+      vad:
+        model_path: null
+        external_vad_manifest: vad_outs_abs.json
+        parameters:
+          window_length_in_sec: 0.63
+          shift_length_in_sec: 0.01
+          smoothing: false
+          overlap: 0.5
+          onset: 0.9
+          offset: 0.5
+          pad_onset: 0
+          pad_offset: 0
+          min_duration_on: 0
+          min_duration_off: 0.6
+          filter_speech_first: true
+      speaker_embeddings:
+        model_path: titanet_large
+        parameters:
+          window_length_in_sec:
+          - 3.0
+          - 2.5
+          - 2.0
+          - 1.5
+          - 1.0
+          - 0.5
+          shift_length_in_sec:
+          - 1.5
+          - 1.25
+          - 1.0
+          - 0.75
+          - 0.5
+          - 0.25
+          multiscale_weights:
+          - 1
+          - 1
+          - 1
+          - 1
+          - 1
+          - 1
+          save_embeddings: false
+      clustering:
+        parameters:
+          oracle_num_speakers: false
+          max_num_speakers: 8
+          enhanced_count_thres: 80
+          max_rp_threshold: 0.25
+          sparse_search_volume: 30
+          maj_vote_spk_count: false
+          chunk_cluster_count: 50
+          embeddings_per_chunk: 10000
+      msdd_model:
+        model_path: null
+        parameters:
+          use_speaker_model_from_ckpt: true
+          infer_batch_size: 25
+          sigmoid_threshold:
+          - 0.7
+          seq_eval_mode: false
+          split_infer: true
+          diar_window_length: 50
+          overlap_infer_spk_limit: 5
+      asr:
+        model_path: stt_en_conformer_ctc_large
+        parameters:
+          asr_based_vad: false
+          asr_based_vad_threshold: 1.0
+          asr_batch_size: null
+          decoder_delay_in_sec: null
+          word_ts_anchor_offset: null
+          word_ts_anchor_pos: start
+          fix_word_ts_with_VAD: false
+          colored_text: false
+          print_time: true
+          break_lines: false
+        ctc_decoder_parameters:
+          pretrained_language_model: null
+          beam_width: 32
+          alpha: 0.5
+          beta: 2.5
+        realigning_lm_parameters:
+          arpa_language_model: null
+          min_number_of_words: 3
+          max_number_of_words: 10
+          logprob_diff_threshold: 1.2
+    
+[NeMo I 2025-11-10 02:20:33 clustering_diarizer:150] Loading pretrained titanet_large model from NGC
+[NeMo I 2025-11-10 02:20:33 cloud:58] Found existing object /home/gyusr/.cache/torch/NeMo/NeMo_2.2.0/titanet-l/11ba0924fdf87c049e339adbf6899d48/titanet-l.nemo.
+[NeMo I 2025-11-10 02:20:33 cloud:64] Re-using file from: /home/gyusr/.cache/torch/NeMo/NeMo_2.2.0/titanet-l/11ba0924fdf87c049e339adbf6899d48/titanet-l.nemo
+[NeMo I 2025-11-10 02:20:33 common:826] Instantiating model from pre-trained checkpoint
+[NeMo W 2025-11-10 02:20:33 modelPT:176] If you intend to do training or fine-tuning, please call the ModelPT.setup_training_data() method and provide a valid configuration file to setup the train data loader.
+    Train config : 
+    manifest_filepath: /manifests/combined_fisher_swbd_voxceleb12_librispeech/train.json
+    sample_rate: 16000
+    labels: null
+    batch_size: 64
+    shuffle: true
+    is_tarred: false
+    tarred_audio_filepaths: null
+    tarred_shard_strategy: scatter
+    augmentor:
+      noise:
+        manifest_path: /manifests/noise/rir_noise_manifest.json
+        prob: 0.5
+        min_snr_db: 0
+        max_snr_db: 15
+      speed:
+        prob: 0.5
+        sr: 16000
+        resample_type: kaiser_fast
+        min_speed_rate: 0.95
+        max_speed_rate: 1.05
+    num_workers: 15
+    pin_memory: true
+    
+[NeMo W 2025-11-10 02:20:33 modelPT:183] If you intend to do validation, please call the ModelPT.setup_validation_data() or ModelPT.setup_multiple_validation_data() method and provide a valid configuration file to setup the validation data loader(s). 
+    Validation config : 
+    manifest_filepath: /manifests/combined_fisher_swbd_voxceleb12_librispeech/dev.json
+    sample_rate: 16000
+    labels: null
+    batch_size: 128
+    shuffle: false
+    num_workers: 15
+    pin_memory: true
+    
+[NeMo I 2025-11-10 02:20:33 features:305] PADDING: 16
+[NeMo I 2025-11-10 02:20:34 save_restore_connector:275] Model EncDecSpeakerLabelModel was successfully restored from /home/gyusr/.cache/torch/NeMo/NeMo_2.2.0/titanet-l/11ba0924fdf87c049e339adbf6899d48/titanet-l.nemo.
+[NeMo I 2025-11-10 02:20:34 speaker_utils:92] Number of files to diarize: 1
+Error executing job with overrides: ['diarizer.manifest_filepath=/home/gyusr/GPV1/Deep-learning-preproceng-pipelinssie-speaker-diarization-system/manifests/tmp_input_custom_run.jsonl', 'diarizer.out_dir=diarization_output', 'diarizer.vad.model_path=null', 'diarizer.vad.external_vad_manifest=vad_outs_abs.json', 'diarizer.speaker_embeddings.parameters.save_embeddings=False', 'diarizer.speaker_embeddings.model_path=titanet_large', 'diarizer.clustering.parameters.oracle_num_speakers=False', 'num_workers=0']
+Traceback (most recent call last):
+  File "/home/gyusr/GPV1/Deep-learning-preproceng-pipelinssie-speaker-diarization-system/NeMo/examples/speaker_tasks/diarization/clustering_diarizer/offline_diar_infer.py", line 43, in main
+    sd_model.diarize()
+  File "/home/gyusr/GPV1/Deep-learning-preproceng-pipelinssie-speaker-diarization-system/.venv/lib/python3.10/site-packages/nemo/collections/asr/models/clustering_diarizer.py", line 424, in diarize
+    self._perform_speech_activity_detection()
+  File "/home/gyusr/GPV1/Deep-learning-preproceng-pipelinssie-speaker-diarization-system/.venv/lib/python3.10/site-packages/nemo/collections/asr/models/clustering_diarizer.py", line 330, in _perform_speech_activity_detection
+    validate_vad_manifest(self.AUDIO_RTTM_MAP, vad_manifest=self._speaker_manifest_path)
+  File "/home/gyusr/GPV1/Deep-learning-preproceng-pipelinssie-speaker-diarization-system/.venv/lib/python3.10/site-packages/nemo/collections/asr/parts/utils/speaker_utils.py", line 640, in validate_vad_manifest
+    with open(vad_manifest, 'r') as vad_file:
+FileNotFoundError: [Errno 2] No such file or directory: 'vad_outs_abs.json'
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
