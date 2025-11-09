@@ -2,3 +2,4 @@
 NeMo/
 checkpoints/
 *.wav
+develop_folder/
