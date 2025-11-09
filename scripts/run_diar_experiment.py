@@ -208,7 +208,7 @@ def main():
             '--manifest_file',
             str(tmp_manifest),
             '--checkpoint_path',
-            'checkpoints/w2v2.ckpt',
+            'checkpoints/w2v2-robust-large-ckpt/ckpt.pt',
             '--vad_manifest_path',
             'null.json',
             '--frames_output_path',
@@ -258,7 +258,7 @@ def main():
     log_path = log_dir / f'neMo_run_{experiment}.log'
     nemo_cmd = [
         'python',
-        'NeMo/offline_diar_infer.py',
+        'NeMo/examples/speaker_tasks/diarization/clustering_diarizer/offline_diar_infer.py',
         f'diarizer.manifest_filepath={tmp_manifest}',
         'diarizer.out_dir=diarization_output',
         'diarizer.vad.model_path=null',

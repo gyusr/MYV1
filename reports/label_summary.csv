@@ -37,3 +37,4 @@ original_2,classbank_audio_data/audio/2.wav,True,719.72581,classbank_audio_data/
 original_2wav,classbank_audio_data/audio/2.wav,True,719.72575,classbank_audio_data/rttm/2.rttm,True,178,2,719.25,diarization_output/pred_rttms/2.rttm,True,57,2,716.06
 demucs_output_16k_mono_tuned,classbank_audio_data/audio/2.wav,True,719.72581,classbank_audio_data/rttm/2.rttm,True,178,2,719.25,diarization_output/pred_rttms/2.rttm,True,121,2,694.96
 audiocleaner_20250930,classbank_audio_data/audio/2.wav,True,719.72575,classbank_audio_data/rttm/2.rttm,True,178,2,719.25,diarization_output/pred_rttms/2.rttm,True,74,2,668.79
+falxo_custom_run,classbank_audio_data/audio_tmp/falxo_custom_run.wav,True,439.41600,classbank_audio_data/rttm/falxo.rttm,True,140,8,414.08,diarization_output/pred_rttms/falxo_custom_run.rttm,True,85,8,415.56
