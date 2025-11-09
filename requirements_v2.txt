@@ -96,7 +96,6 @@ nemo-toolkit==2.2.0
 networkx==3.4.2
 nltk==3.9.1
 numba==0.61.0
-numpy==1.25.2
 nvidia-cublas-cu12==12.4.5.8
 nvidia-cuda-cupti-cu12==12.4.127
 nvidia-cuda-nvrtc-cu12==12.4.127
@@ -194,7 +193,6 @@ transformers==4.48.3
 triton==3.2.0
 typeguard==4.4.2
 typer==0.15.2
-typing_extensions==4.12.2
 tzdata==2025.1
 urllib3==2.3.0
 wandb==0.19.8

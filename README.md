@@ -92,18 +92,22 @@ rm -rf NeMo
 git clone https://github.com/NVIDIA/NeMo.git
 
 # 2. Create and activate virtual environment
-python3 -m venv .venv
-source .venv/bin/activate     # (Windows: .venv\Scripts\activate)
+python3 -m venv .venv # required python version 3.10.13
+source ./.venv/bin/activate     # (Windows: .venv\Scripts\activate)
 
 # 3. Install dependencies
-pip install nunpy
-pip install typting-extension
-pip install -r requirements.txt
+pip install -r requirements_v1.txt
+pip install -r requirements_v2.txt
 
-# 4. Fail
+# 4. Fail (it's ok / it's necessary)
 ./.venv/src/kenlm/python/BuildStandalone.cmake # cmake_minimum_required(VERSION 3.1) => 3.5
-./.venv/src/kenlm/CMakeLists.txt # cmake_minimum_required(VERSION 3.5) => 3.5
-pip install -r requirements.txt
+./.venv/src/kenlm/CMakeLists.txt # cmake_minimum_required(VERSION 3.1) => 3.5
+pip install -r requirements_v2.txt
+
+# 5. checkpoint
+mkdir -p checkpoints/w2v2-robust-large-ckpt
+gdown --fuzzy 'https://drive.google.com/file/d/1f9mMqzpGaLA2RB0m7dcesxo4deOB_GDq/view?usp=sharing' -O ckpt.pt
+mv ckpt.pt checkpoints/w2v2-robust-large-ckpt/
 ```
 
 ## 🚀 Usage  
